@@ -33,4 +33,21 @@ go run . ../inputs/input.txt
 
 `go test ./...` from the repo root runs every package, including the template.
 
+Go has no built-in watch mode. `gow` reruns a `go` command when `.go` files in the current directory change.
+
+```sh
+go install github.com/mitranim/gow@latest
+asdf reshim golang
+```
+
+`asdf reshim` is required so the new binary is on your path. From a part directory:
+
+```sh
+gow test
+gow -c test
+gow run .
+```
+
+`-c` clears the terminal before each run. `gow test ./...` from the repo root reruns every package.
+
 Launch Package debugs the package of the file you have open. The tasks `go test (package)` and `go run (package)` do the same from that directory.
