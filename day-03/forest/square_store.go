@@ -1,4 +1,4 @@
-package main
+package forest
 
 type SquareStore struct {
 	squares map[string]*Square

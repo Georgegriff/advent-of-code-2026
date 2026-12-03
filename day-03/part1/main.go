@@ -1,6 +1,7 @@
 package main
 
 import (
+	"aoc/day-03/forest"
 	"aoc/readfile"
 	"fmt"
 	"log"
@@ -14,8 +15,8 @@ func Solve(path string) int {
 		log.Fatal(err)
 	}
 
-	grid := CreateGrid(lines)
-	store := CreateSquareStore()
+	grid := forest.CreateGrid(lines)
+	store := forest.CreateSquareStore()
 	for _, tree := range grid.Trees() {
 		for _, topRightCandidate := range grid.TreesOnY(tree.Y) {
 			if topRightCandidate == tree {
@@ -41,7 +42,7 @@ func Solve(path string) int {
 			}
 			// to find a square, all sides now must be the same length so look for
 
-			square := ConstructSquare(tree, topRightCandidate, bottomRight, bottomLeft)
+			square := forest.ConstructSquare(tree, topRightCandidate, bottomRight, bottomLeft)
 			store.Add(square)
 
 		}
