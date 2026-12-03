@@ -5,61 +5,19 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"strings"
 	"time"
 )
-
-var TREE = "#"
-
-func FindTree(c1, c2 int, lookup map[int]map[int]*Tree) *Tree {
-	candidate := lookup[c1]
-	if candidate == nil {
-		return nil
-
-	}
-	return candidate[c2]
-}
 
 func Solve(path string) int {
 	lines, err := readfile.Lines(path)
 	if err != nil {
 		log.Fatal(err)
 	}
-	// yMax := len(lines) - 1
-	// xMax := len(lines[0]) - 1
-	yPos := -1
-	byXY := map[int]map[int]*Tree{} // byXY[x][y]
-	byYX := map[int]map[int]*Tree{} // byYX[y][x]
-	var trees []*Tree
 
-	for _, line := range lines {
-		yPos++
-		chars := strings.Split(line, "")
-
-		for xPos, value := range chars {
-			if value == TREE {
-				tree := MakeTree(xPos, yPos)
-				trees = append(trees, tree)
-				if byXY[tree.X] == nil {
-					byXY[tree.X] = map[int]*Tree{}
-				}
-				if byYX[tree.Y] == nil {
-					byYX[tree.Y] = map[int]*Tree{}
-				}
-				byXY[tree.X][tree.Y] = tree
-				byYX[tree.Y][tree.X] = tree
-			}
-		}
-	}
-
-	// fmt.Print(PrintGrid(byXY, xMax, yMax))
-	// fmt.Println()
+	grid := CreateGrid(lines)
 	store := CreateSquareStore()
-	for _, tree := range trees {
-
-		treesInSameY := byYX[tree.Y]
-
-		for _, topRightCandidate := range treesInSameY {
+	for _, tree := range grid.Trees() {
+		for _, topRightCandidate := range grid.TreesOnY(tree.Y) {
 			if topRightCandidate == tree {
 				continue
 			}
@@ -73,11 +31,11 @@ func Solve(path string) int {
 			// topRight (topRightCandidate.X, tree.Y)
 			// bottomRight (topRightCandidate.X, tree.Y + size)
 			// bottomLeft (tree.X, topRightCandidate.Y + size)
-			bottomRight := FindTree(topRightCandidate.X, tree.Y+size, byXY)
+			bottomRight := grid.FindTree(topRightCandidate.X, tree.Y+size)
 			if bottomRight == nil {
 				continue
 			}
-			bottomLeft := FindTree(tree.X, topRightCandidate.Y+size, byXY)
+			bottomLeft := grid.FindTree(tree.X, topRightCandidate.Y+size)
 			if bottomLeft == nil {
 				continue
 			}
