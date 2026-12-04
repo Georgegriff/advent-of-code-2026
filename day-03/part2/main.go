@@ -49,8 +49,8 @@ func Solve(path string) int {
 			loopback := grid.FindTree(tree4.X+b, tree4.Y+(-1*a))
 
 			if tree == loopback {
-				// found square maybe...
 				square := forest.ConstructSquare(tree, tree2, tree3, tree4)
+				// store sorts points internally and hashes the points into a string for uniqueness
 				store.Add(square)
 			}
 
