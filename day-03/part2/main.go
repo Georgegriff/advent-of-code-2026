@@ -23,12 +23,12 @@ func Solve(path string) int {
 				continue
 			}
 			// find the direction vector between self another another point
-			// e.g. 1,-3, look for 3 flip it and
-
+			// vectors of a sqaure/rotated square at the following
 			// 3,1, -1,3, -3,-1, 1,-3
 
 			// 2,2, -2,2, -2,-2, 2,-2
 
+			// point 1->2, 2->3, 3->4 vectors
 			// a,b, -b,a, -a,-b, b, -a
 
 			a := tree2.X - tree.X
