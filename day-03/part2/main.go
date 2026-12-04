@@ -60,34 +60,6 @@ func Solve(path string) int {
 			// think of square
 			// 4,0,0,4,-4,0,0,-4
 		}
-		// for _, topRightCandidate := range grid.TreesOnY(tree.Y) {
-		// 	if topRightCandidate == tree {
-		// 		continue
-		// 	}
-
-		// 	// to be a valid top right, X must be > tree.X
-		// 	if topRightCandidate.X <= tree.X {
-		// 		continue
-		// 	}
-
-		// 	size := topRightCandidate.X - tree.X
-		// 	// topRight (topRightCandidate.X, tree.Y)
-		// 	// bottomRight (topRightCandidate.X, tree.Y + size)
-		// 	// bottomLeft (tree.X, topRightCandidate.Y + size)
-		// 	bottomRight := grid.FindTree(topRightCandidate.X, tree.Y+size)
-		// 	if bottomRight == nil {
-		// 		continue
-		// 	}
-		// 	bottomLeft := grid.FindTree(tree.X, topRightCandidate.Y+size)
-		// 	if bottomLeft == nil {
-		// 		continue
-		// 	}
-		// 	// to find a square, all sides now must be the same length so look for
-
-		// 	square := forest.ConstructSquare(tree, topRightCandidate, bottomRight, bottomLeft)
-		// 	store.Add(square)
-
-		// }
 
 	}
 
