@@ -1,6 +1,8 @@
 package forest
 
-import "fmt"
+import (
+	"fmt"
+)
 
 type Square struct {
 	trees []*Tree
@@ -26,20 +28,15 @@ func ConstructSquare(t1, t2, t3, t4 *Tree) *Square {
 }
 
 func sortSquareClockwise(trees ...*Tree) []*Tree {
-	minX, maxX := trees[0].X, trees[0].X
-	minY, maxY := trees[0].Y, trees[0].Y
-	for _, t := range trees[1:] {
-		minX, maxX = min(minX, t.X), max(maxX, t.X)
-		minY, maxY = min(minY, t.Y), max(maxY, t.Y)
+	start := 0
+	for i := 1; i < len(trees); i++ {
+		if trees[i].Y < trees[start].Y || (trees[i].Y == trees[start].Y && trees[i].X < trees[start].X) {
+			start = i
+		}
 	}
-	byPos := map[[2]int]*Tree{}
-	for _, t := range trees {
-		byPos[[2]int{t.X, t.Y}] = t
+	ordered := make([]*Tree, len(trees))
+	for i := range trees {
+		ordered[i] = trees[(start+i)%len(trees)]
 	}
-	return []*Tree{
-		byPos[[2]int{minX, minY}], // top left
-		byPos[[2]int{maxX, minY}], // top right
-		byPos[[2]int{maxX, maxY}], // bottom right
-		byPos[[2]int{minX, maxY}], // bottom left
-	}
+	return ordered
 }
