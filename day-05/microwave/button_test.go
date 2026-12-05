@@ -111,6 +111,13 @@ func TestPressButtonBackspace(t *testing.T) {
 
 }
 
+func TestPressButtonOct(t *testing.T) {
+	button := CreateButton("[oct]")
+	checkString(t, button.Press("123"), "173")
+	checkString(t, button.Press("173"), "255")
+
+}
+
 func TestButtonPrint(t *testing.T) {
 
 	checkString(t, CreateButton("[9]").String(), "[9]")

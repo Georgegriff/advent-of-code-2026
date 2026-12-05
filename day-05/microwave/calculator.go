@@ -1,5 +1,14 @@
 package microwave
 
+import (
+	"aoc/utils"
+)
+
 func CalculateOutput(buttons []*Button, input string) int {
-	return 0
+	outputAsString := input
+	for _, button := range buttons {
+		outputAsString = button.Press(outputAsString)
+	}
+
+	return utils.Atoi(outputAsString)
 }

@@ -77,6 +77,17 @@ func (b *Button) Press(currentDisplay string) string {
 		prevValue := strconv.Itoa(b.Values[0])
 		toValue := strconv.Itoa(b.Values[1])
 		return strings.ReplaceAll(currentDisplay, prevValue, toValue)
+	case OCT:
+		//  integer divide by 8 until quotient is 0, answer is remainder digits reversed
+		var remainders []string
+		quotient := displayAsInt
+		for quotient != 0 {
+			remainder := quotient % 8
+			quotient = quotient / 8
+			remainders = append([]string{strconv.Itoa(remainder)}, remainders...)
+		}
+		return strings.TrimLeft(strings.Join(remainders, ""), "0")
+
 	case BKSP:
 		if len(currentDisplay) == 1 {
 			return "0"
@@ -88,7 +99,7 @@ func (b *Button) Press(currentDisplay string) string {
 		return string(runes[:len(runes)-1])
 	}
 
-	return ""
+	return "0"
 }
 
 func CreateButtons(input string) []*Button {
