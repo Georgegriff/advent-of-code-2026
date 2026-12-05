@@ -74,13 +74,50 @@ func TestParseBksp(t *testing.T) {
 	}
 }
 
-// func TestButtonPrint(t *testing.T) {
+func TestPressButtonNumber(t *testing.T) {
 
-// 	checkString(t, CreateButton("[9]").String(), "[9]")
-// 	checkString(t, CreateButton("[*9]").String(), "[*9]")
-// 	checkString(t, CreateButton("[/9]").String(), "[/9]")
-// 	checkString(t, CreateButton("[1-9]").String(), "[1->9]")
-// 	checkString(t, CreateButton("[oct]").String(), "[oct]")
-// 	checkString(t, CreateButton("[bksp]").String(), "[bksp]")
+	button := CreateButton("[9]")
+	checkString(t, button.Press("0"), "9")
+	checkString(t, button.Press("1"), "19")
+	checkString(t, button.Press("99"), "999")
 
-// }
+}
+
+func TestPressButtonDivNumber(t *testing.T) {
+
+	button := CreateButton("[/7]")
+	checkString(t, button.Press("118"), "16")
+	checkString(t, button.Press("16"), "2")
+
+}
+
+func TestPressButtonReplace(t *testing.T) {
+
+	button := CreateButton("[1->8]")
+	checkString(t, button.Press("101"), "808")
+
+	button2 := CreateButton("[0->8]")
+	checkString(t, button2.Press("0"), "8")
+
+}
+
+func TestPressButtonBackspace(t *testing.T) {
+
+	button := CreateButton("[bksp]")
+	checkString(t, button.Press("1"), "0")
+
+	button2 := CreateButton("[bksp]")
+	checkString(t, button2.Press("26"), "2")
+
+}
+
+func TestButtonPrint(t *testing.T) {
+
+	checkString(t, CreateButton("[9]").String(), "[9]")
+	checkString(t, CreateButton("[*9]").String(), "[*9]")
+	checkString(t, CreateButton("[/9]").String(), "[/9]")
+	checkString(t, CreateButton("[1->9]").String(), "[1->9]")
+	checkString(t, CreateButton("[oct]").String(), "[oct]")
+	checkString(t, CreateButton("[bksp]").String(), "[bksp]")
+
+}

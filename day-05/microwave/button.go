@@ -4,6 +4,7 @@ import (
 	"aoc/utils"
 	"fmt"
 	"log"
+	"strconv"
 	"strings"
 )
 
@@ -57,8 +58,37 @@ func (b *Button) String() string {
 	return stringValue
 }
 
-func (b *Button) Press(displayedValue int) int {
-	return 0
+func (b *Button) Press(currentDisplay string) string {
+	displayAsInt := utils.Atoi(currentDisplay)
+	switch b.Type {
+	case NUM:
+		if displayAsInt == 0 {
+			return b.valueAsString(0)
+		} else {
+			return currentDisplay + b.valueAsString(0)
+		}
+	case MULT:
+		value := b.Values[0]
+		return strconv.Itoa(displayAsInt * value)
+	case DIV:
+		value := b.Values[0]
+		return strconv.Itoa(displayAsInt / value)
+	case REPLACE:
+		prevValue := strconv.Itoa(b.Values[0])
+		toValue := strconv.Itoa(b.Values[1])
+		return strings.ReplaceAll(currentDisplay, prevValue, toValue)
+	case BKSP:
+		if len(currentDisplay) == 1 {
+			return "0"
+		}
+		runes := []rune(currentDisplay)
+		if len(runes) == 0 {
+			return "0"
+		}
+		return string(runes[:len(runes)-1])
+	}
+
+	return ""
 }
 
 func parseButton(input string) *Button {
