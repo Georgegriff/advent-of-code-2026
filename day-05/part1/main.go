@@ -19,8 +19,8 @@ func Solve(path string) int {
 }
 
 func main() {
-	button := microwave.CreateButton("[bksp]")
-	fmt.Print(button)
+	buttons := microwave.CreateButtons("[9] [*9] [/2] [1->9] [oct] [bksp]")
+	fmt.Print(buttons)
 	path := "../inputs/test.txt"
 	if len(os.Args) > 1 {
 		path = os.Args[1]

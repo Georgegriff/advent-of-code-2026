@@ -121,3 +121,27 @@ func TestButtonPrint(t *testing.T) {
 	checkString(t, CreateButton("[bksp]").String(), "[bksp]")
 
 }
+
+func TestParseEmptyProgram(t *testing.T) {
+	buttons := CreateButtons("")
+	checkInt(t, len(buttons), 0)
+
+}
+func TestParseButtonProgram(t *testing.T) {
+	buttons := CreateButtons("[9][oct][bksp]")
+	checkInt(t, len(buttons), 3)
+	checkString(t, buttons[0].String(), "[9]")
+	checkString(t, buttons[1].String(), "[oct]")
+	checkString(t, buttons[2].String(), "[bksp]")
+}
+
+func TestParseButtonProgramWithSpaces(t *testing.T) {
+	buttons := CreateButtons("[9] [*9] [/2] [1->9] [oct] [bksp]")
+	checkInt(t, len(buttons), 6)
+	checkString(t, buttons[0].String(), "[9]")
+	checkString(t, buttons[1].String(), "[*9]")
+	checkString(t, buttons[2].String(), "[/2]")
+	checkString(t, buttons[3].String(), "[1->9]")
+	checkString(t, buttons[4].String(), "[oct]")
+	checkString(t, buttons[5].String(), "[bksp]")
+}

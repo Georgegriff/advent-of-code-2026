@@ -91,41 +91,56 @@ func (b *Button) Press(currentDisplay string) string {
 	return ""
 }
 
-func parseButton(input string) *Button {
+func CreateButtons(input string) []*Button {
+	var buttons []*Button
 	tokens := Tokenize(input)
 	if len(tokens) == 0 {
-		log.Fatal("Could not parse button")
+		return buttons
 	}
-	firstToken := tokens[0]
-	if firstToken.Type != TOKEN_OPEN_BRACKET {
+	currToken := tokens[0]
+	for currToken != nil {
+		button, endToken := parseButton(currToken)
+		if button != nil {
+			buttons = append(buttons, button)
+		}
+		currToken = endToken.nextToken
+	}
+	return buttons
+}
+
+func parseButton(currToken *Token) (*Button, *Token) {
+	if currToken.Type != TOKEN_OPEN_BRACKET {
 		log.Fatal("Invalid token")
 	}
-	nextToken := firstToken.nextToken
+	nextToken := currToken.nextToken
 	if nextToken == nil {
 		log.Fatal("Invalid button")
 	}
 	switch nextToken.Type {
 	case TOKEN_OCT:
+		endBracket := nextToken.nextToken
 		if nextToken.nextToken.Type != TOKEN_CLOSED_BRACKET {
 			log.Fatal("Invalid oct button close")
 		}
 		return &Button{
 			Type: OCT,
-		}
+		}, endBracket
 	case TOKEN_BKSP:
-		if nextToken.nextToken.Type != TOKEN_CLOSED_BRACKET {
+		endBracket := nextToken.nextToken
+		if endBracket.Type != TOKEN_CLOSED_BRACKET {
 			log.Fatal("Invalid bskp button close")
 		}
 		return &Button{
 			Type: BKSP,
-		}
+		}, endBracket
 	case TOKEN_DIV, TOKEN_MULTI:
 		numberToken := nextToken.nextToken
 		if numberToken.Type != TOKEN_NUM {
 			log.Fatal("Invalid division")
 
 		}
-		if numberToken.nextToken.Type != TOKEN_CLOSED_BRACKET {
+		endBracket := numberToken.nextToken
+		if endBracket.Type != TOKEN_CLOSED_BRACKET {
 			log.Fatal("Invalid close button syntax")
 		}
 		value := utils.Atoi(numberToken.Value)
@@ -138,7 +153,7 @@ func parseButton(input string) *Button {
 		return &Button{
 			Type:   opType,
 			Values: []int{value},
-		}
+		}, endBracket
 
 	case TOKEN_NUM:
 		if nextToken.nextToken.Type == TOKEN_REPLACE {
@@ -148,7 +163,8 @@ func parseButton(input string) *Button {
 				log.Fatal("Invalid replace, must be number")
 			}
 			secondNumberToken := replaceToken.nextToken
-			if secondNumberToken.nextToken.Type != TOKEN_CLOSED_BRACKET {
+			endBracket := secondNumberToken.nextToken
+			if endBracket.Type != TOKEN_CLOSED_BRACKET {
 				log.Fatal("Invalid close button on replace")
 			}
 			valueOne := utils.Atoi(firstNumberToken.Value)
@@ -158,21 +174,26 @@ func parseButton(input string) *Button {
 				Values: []int{
 					valueOne, valueTwo,
 				},
-			}
+			}, endBracket
 		} else if nextToken.nextToken.Type != TOKEN_CLOSED_BRACKET {
 			log.Fatal("Invalid close button syntax")
 		}
+		endBracket := nextToken.nextToken
 		value := utils.Atoi(nextToken.Value)
 		return &Button{
 			Type:   NUM,
 			Values: []int{value},
-		}
+		}, endBracket
 
 	}
 	log.Fatal("Invalid input")
-	return nil
+	return nil, nil
 }
 
 func CreateButton(input string) *Button {
-	return parseButton(input)
+	buttons := CreateButtons(input)
+	if len(buttons) > 0 {
+		return buttons[0]
+	}
+	return nil
 }

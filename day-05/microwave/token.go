@@ -96,23 +96,26 @@ func nextToken(chars []string, position int, tokens []*Token) []*Token {
 	if newToken == nil {
 		isNumber := regexp.MustCompile(`^\d+$`).MatchString
 		numStr := currentChar
-		peek := position + 1
-		peekChar := chars[peek]
-		for isNumber(peekChar) == true {
-			numStr = numStr + peekChar
-			peek += 1
-			peekChar = chars[peek]
-		}
-		position = peek - 1
-		newToken = &Token{
-			Type:  TOKEN_NUM,
-			Value: numStr,
+		if isNumber(numStr) {
+			peek := position + 1
+			peekChar := chars[peek]
+			for isNumber(peekChar) == true {
+				numStr = numStr + peekChar
+				peek += 1
+				peekChar = chars[peek]
+			}
+			position = peek - 1
+			newToken = &Token{
+				Type:  TOKEN_NUM,
+				Value: numStr,
+			}
 		}
 	}
 	if prevToken != nil {
 		prevToken.nextToken = newToken
 	}
-
-	tokens = append(tokens, newToken)
+	if newToken != nil {
+		tokens = append(tokens, newToken)
+	}
 	return nextToken(chars, position+1, tokens)
 }
