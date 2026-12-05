@@ -14,15 +14,13 @@ func Solve(path string) int {
 	if err != nil {
 		log.Fatal(err)
 	}
-	_ = lines
-	return 0
+	line := lines[0]
+	buttons := microwave.CreateButtons(line)
+	return microwave.SumDistinctReachable(buttons, 0, 3)
 }
 
 func main() {
-	button := microwave.CreateButton("[oct]")
-	if button.Press("123") != "173" {
-		panic("Nope!")
-	}
+
 	path := "../inputs/test.txt"
 	if len(os.Args) > 1 {
 		path = os.Args[1]

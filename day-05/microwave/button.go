@@ -81,12 +81,19 @@ func (b *Button) Press(currentDisplay string) string {
 		//  integer divide by 8 until quotient is 0, answer is remainder digits reversed
 		var remainders []string
 		quotient := displayAsInt
+		if quotient == 0 {
+			return "0"
+		}
 		for quotient != 0 {
 			remainder := quotient % 8
 			quotient = quotient / 8
 			remainders = append([]string{strconv.Itoa(remainder)}, remainders...)
 		}
-		return strings.TrimLeft(strings.Join(remainders, ""), "0")
+		remainderStr := strings.Join(remainders, "")
+		if remainderStr == "0" {
+			return "0"
+		}
+		return strings.TrimLeft(remainderStr, "0")
 
 	case BKSP:
 		if len(currentDisplay) == 1 {
