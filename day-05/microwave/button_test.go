@@ -75,6 +75,12 @@ func TestPressButtonNumber(t *testing.T) {
 
 }
 
+func TestButtonPressOver4Digit(t *testing.T) {
+
+	button := CreateButton("[9]")
+	utils.CheckString(t, button.PressWithMax("8192"), "8192")
+}
+
 func TestPressButtonDivNumber(t *testing.T) {
 
 	button := CreateButton("[/7]")

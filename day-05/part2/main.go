@@ -1,6 +1,7 @@
 package main
 
 import (
+	"aoc/day-05/microwave"
 	"aoc/readfile"
 	"fmt"
 	"log"
@@ -13,11 +14,13 @@ func Solve(path string) int {
 	if err != nil {
 		log.Fatal(err)
 	}
-	_ = lines
-	return 0
+	line := lines[0]
+	buttons := microwave.CreateButtons(line)
+	return microwave.SumDistinctReachableWithMax(buttons, 0, len(buttons))
 }
 
 func main() {
+
 	path := "../inputs/test.txt"
 	if len(os.Args) > 1 {
 		path = os.Args[1]

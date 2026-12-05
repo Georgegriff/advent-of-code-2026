@@ -59,6 +59,19 @@ func (b *Button) String() string {
 }
 
 func (b *Button) Press(currentDisplay string) string {
+	return b.press(currentDisplay)
+}
+
+func (b *Button) PressWithMax(currentDisplay string) string {
+	newValue := b.press(currentDisplay)
+	displayAsInt := utils.Atoi(newValue)
+	if displayAsInt > 9999 {
+		return currentDisplay
+	}
+	return newValue
+}
+
+func (b *Button) press(currentDisplay string) string {
 	displayAsInt := utils.Atoi(currentDisplay)
 	switch b.Type {
 	case NUM:

@@ -39,3 +39,8 @@ func TestSumDistinct(t *testing.T) {
 	buttons := CreateButtons("[9] [*9] [/2] [1->9] [oct] [bksp]")
 	utils.CheckInt(t, SumDistinctReachable(buttons, 0, 3), 4268)
 }
+
+func TestSumDistinctEvery(t *testing.T) {
+	buttons := CreateButtons("[9] [*9] [/2] [1->9] [oct] [bksp]")
+	utils.CheckInt(t, SumDistinctReachableWithMax(buttons, 0, len(buttons)), 35332647)
+}
