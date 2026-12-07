@@ -36,8 +36,8 @@ func ParseLocation(input string) *Location {
 		return &Location{
 			ID: id,
 			Kind: Between{
-				FromLabel: locationStr[0],
-				ToLabel:   locationStr[1],
+				FromID: locationStr[0],
+				ToID:   locationStr[1],
 			},
 		}
 	} else if strings.Contains(kindStr, "from") {
@@ -65,7 +65,7 @@ func ParseLocation(input string) *Location {
 		return &Location{
 			ID: id,
 			Kind: Coordinates{
-				x: x, y: y,
+				X: x, Y: y,
 			},
 		}
 	} else {

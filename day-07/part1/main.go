@@ -9,15 +9,21 @@ import (
 	"time"
 )
 
-func Solve(path string) int {
+func Solve(path string) string {
 	lines, err := readfile.Lines(path)
 	if err != nil {
 		log.Fatal(err)
 	}
-	_ = lines
-	location := location.ParseLocation("B is +17,-161 from A")
-	fmt.Print(location)
-	return 0
+	store := location.CreateLocator()
+	for _, line := range lines {
+		location := location.ParseLocation(line)
+		store.AddLocation(location)
+	}
+	coordinates, location := store.Locate("SHOVEL")
+	if coordinates == nil {
+		log.Fatal("Could not find target location!")
+	}
+	return fmt.Sprintf("%s", location)
 }
 
 func main() {
@@ -27,6 +33,6 @@ func main() {
 	}
 
 	start := time.Now()
-	fmt.Printf("The answer is %d\n", Solve(path))
+	fmt.Printf("The answer is %s\n", Solve(path))
 	fmt.Printf("Time taken: %s\n", time.Since(start).Round(time.Millisecond))
 }

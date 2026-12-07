@@ -30,8 +30,8 @@ func TestParseCoordinateType(t *testing.T) {
 	utils.CheckInt(t, int(location.Kind.Kind()), int(COORDS))
 	coords, ok := location.Kind.(Coordinates)
 	utils.CheckBool(t, ok, true)
-	utils.CheckInt(t, coords.x, 10606)
-	utils.CheckInt(t, coords.y, 13707)
+	utils.CheckInt(t, coords.X, 10606)
+	utils.CheckInt(t, coords.Y, 13707)
 }
 
 func TestParseOffsetType(t *testing.T) {
@@ -59,7 +59,7 @@ func TestParseBetweenType(t *testing.T) {
 	utils.CheckInt(t, int(location.Kind.Kind()), int(BETWEEN))
 	between, ok := location.Kind.(Between)
 	utils.CheckBool(t, ok, true)
-	utils.CheckString(t, between.FromLabel, "F")
-	utils.CheckString(t, between.ToLabel, "C")
+	utils.CheckString(t, between.FromID, "F")
+	utils.CheckString(t, between.ToID, "C")
 
 }

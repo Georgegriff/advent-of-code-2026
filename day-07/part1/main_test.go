@@ -4,8 +4,8 @@ import "testing"
 
 func TestSample(t *testing.T) {
 	got := Solve("../inputs/test.txt")
-	want := 0
+	want := "SHOVEL is at 10185,13797"
 	if got != want {
-		t.Errorf("got %d, wanted %d", got, want)
+		t.Errorf("got %s, wanted %s", got, want)
 	}
 }

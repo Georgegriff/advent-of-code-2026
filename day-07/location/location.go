@@ -1,7 +1,12 @@
 package location
 
+import (
+	"fmt"
+)
+
 type PositionKind interface {
 	Kind() ValueType
+	String() string
 }
 
 type ValueType int
@@ -13,11 +18,13 @@ const (
 )
 
 type Coordinates struct {
-	x int
-	y int
+	X int
+	Y int
 }
 
 func (c Coordinates) Kind() ValueType { return COORDS }
+
+func (c Coordinates) String() string { return fmt.Sprintf("at %d,%d", c.X, c.Y) }
 
 type Offset struct {
 	FromID  string
@@ -27,19 +34,25 @@ type Offset struct {
 
 func (o Offset) Kind() ValueType { return OFFSET }
 
+func (o Offset) String() string {
+	return fmt.Sprintf("%+d,%d from %+s", o.XOffset, o.YOffset, o.FromID)
+}
+
 type Between struct {
-	Type      ValueType
-	FromLabel string
-	ToLabel   string
+	Type   ValueType
+	FromID string
+	ToID   string
 }
 
 func (b Between) Kind() ValueType { return BETWEEN }
+
+func (b Between) String() string { return fmt.Sprintf("between %s and %s", b.FromID, b.ToID) }
 
 type Location struct {
 	ID   string
 	Kind PositionKind
 }
 
-func (l *Location) FindCoordinates() *Coordinates {
-	return nil
+func (l *Location) String() string {
+	return fmt.Sprintf("%s is %s", l.ID, l.Kind)
 }
