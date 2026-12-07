@@ -13,3 +13,9 @@ func CheckInt(t *testing.T, got, want int) {
 		t.Errorf("got %d, wanted %d", got, want)
 	}
 }
+
+func CheckBool(t *testing.T, got, want bool) {
+	if got != want {
+		t.Errorf("got %t, wanted %t", got, want)
+	}
+}
